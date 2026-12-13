@@ -42,6 +42,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
     a {
@@ -56,67 +57,232 @@
     }
 
     .container {
-      max-width: 1060px;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
     /* =========================================================
-       ২. হেডার ও ন্যাভিগেশন
+       ২. হেডার ও সাইডবার বাটন স্টাইল
        ========================================================= */
     header {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
     .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 0;
+      padding: 13px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .brand {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary-dark);
       letter-spacing: -0.2px;
       text-decoration: none !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    nav {
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ল্যাপটপ/ডেস্কটপে দ্রুত নেভিগেশন লিংক (ছোট স্ক্রিনে লুকানো থাকবে, সাইডবারে দেখাবে) */
+    .desktop-quick-nav {
+      display: none;
+      align-items: center;
       gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.94rem;
+      margin-right: 6px;
+      font-size: 0.92rem;
     }
 
-    nav a {
+    .desktop-quick-nav a {
       color: var(--text);
-      padding: 4px 2px;
-      transition: color 0.2s ease;
+      font-weight: 600;
     }
 
-    nav a:hover {
+    .desktop-quick-nav a:hover {
       color: var(--primary);
       text-decoration: none;
     }
 
+    /* হেডারের সাইডবার টগল বাটন */
+    .sidebar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-toggle-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .hamburger-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
     /* =========================================================
-       ৩. হিরো ব্যানার ও বাটন স্টাইল
+       ৩. স্লাইড-আউট সাইডবার (Drawer Sidebar) ও ওভারলে
+       ========================================================= */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .sidebar-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 290px;
+      max-width: 84vw;
+      height: 100dvh;
+      background: #ffffff;
+      z-index: 100;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .sidebar-drawer.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .sidebar-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .sidebar-nav {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none !important;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sidebar-footer strong {
+      color: var(--primary-dark);
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       ৪. হিরো ব্যানার ও বাটন স্টাইল
        ========================================================= */
     .hero {
       background: linear-gradient(135deg, #022c22 0%, var(--primary-dark) 55%, var(--primary) 100%);
       color: #ffffff;
-      padding: 52px 24px;
+      padding: 46px 22px;
       border-radius: 16px;
-      margin: 22px 0;
+      margin: 20px 0;
       text-align: center;
       box-shadow: 0 10px 25px rgba(6, 78, 59, 0.18);
       border-bottom: 4px solid var(--accent);
@@ -126,7 +292,7 @@
       display: inline-block;
       background: rgba(255, 255, 255, 0.14);
       color: #fde68a;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 4px 14px;
       border-radius: 999px;
@@ -135,16 +301,17 @@
     }
 
     .hero h1 {
-      font-size: 1.95rem;
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
       margin-bottom: 10px;
       font-weight: 800;
+      line-height: 1.3;
     }
 
     .hero p {
       max-width: 680px;
       margin: 0 auto 24px;
       color: #e2e8f0;
-      font-size: 1.02rem;
+      font-size: clamp(0.95rem, 2vw, 1.06rem);
     }
 
     .btn-group {
@@ -206,11 +373,11 @@
     }
 
     /* =========================================================
-       ৪. সাধারণ কার্ড ও গ্রিড লেআউট
+       ৫. সাধারণ কার্ড ও রেসপনসিভ গ্রিড লেআউট
        ========================================================= */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: 1fr;
       gap: 20px;
       margin: 22px 0;
     }
@@ -219,7 +386,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
     }
 
@@ -243,23 +410,23 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: clamp(1.2rem, 2.5vw, 1.42rem);
       color: var(--primary-dark);
       margin-bottom: 0;
     }
 
     /* =========================================================
-       ৫. পরিচালনা পর্ষদ কার্ড ডিজাইন
+       ৬. পরিচালনা পর্ষদ কার্ড ডিজাইন
        ========================================================= */
     .committee-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
     }
 
@@ -303,11 +470,11 @@
     }
 
     /* =========================================================
-       ৬. ফটো গ্যালারি সেকশন (ছবি দেওয়ার আগে প্লেসহোল্ডার দেখাবে)
+       ৭. ফটো গ্যালারি সেকশন
        ========================================================= */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr;
       gap: 16px;
     }
 
@@ -322,13 +489,12 @@
 
     .gallery-thumb {
       width: 100%;
-      height: 190px;
+      height: 200px;
       object-fit: cover;
       display: block;
       background: var(--primary-soft);
     }
 
-    /* যখন এখনো আসল ছবি বসানো হয়নি, তখন এই সুন্দর প্লেসহোল্ডার বক্স দেখাবে */
     .gallery-placeholder {
       width: 100%;
       height: 190px;
@@ -354,22 +520,22 @@
     }
 
     .gallery-caption {
-      padding: 12px 14px;
+      padding: 14px;
     }
 
     .gallery-caption h4 {
       font-size: 0.98rem;
       color: var(--text);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .gallery-caption p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     /* =========================================================
-       ৭. ফর্ম ডিজাইন ও স্ট্যাটাস মেসেজ
+       ৮. ফর্ম ডিজাইন ও স্ট্যাটাস মেসেজ
        ========================================================= */
     .form-group {
       margin-bottom: 13px;
@@ -429,7 +595,7 @@
     }
 
     .bkash-number {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #92400e;
     }
@@ -443,7 +609,7 @@
     }
 
     /* =========================================================
-       ৮. ফুটার
+       ৯. ফুটার
        ========================================================= */
     footer {
       margin-top: 36px;
@@ -461,24 +627,127 @@
     footer .muted {
       color: #94a3b8;
     }
+
+    /* =========================================================
+       ১০. রেসপনসিভ মিডিয়া কুয়েরি (ফোন, ট্যাবলেট, ল্যাপটপ, ডেস্কটপ)
+       ========================================================= */
+    /* ছোট মোবাইল (৪৮০ পিক্সেলের নিচে) */
+    @media (max-width: 480px) {
+      .brand {
+        font-size: 1.02rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .hero {
+        padding: 36px 16px;
+      }
+      .btn-group .btn,
+      .copy-row .btn,
+      form .btn {
+        width: 100%;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+
+    /* ট্যাবলেট ও মাঝারি স্ক্রিন (৬০০ পিক্সেল বা তার বেশি) */
+    @media (min-width: 600px) {
+      .committee-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ল্যাপটপ ও ডেস্কটপ (৯০০ পিক্সেল বা তার বেশি) */
+    @media (min-width: 900px) {
+      .desktop-quick-nav {
+        display: flex;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .committee-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .card {
+        padding: 24px;
+      }
+      .hero {
+        padding: 58px 32px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- হেডার -->
+  <!-- হেডার (উপরে বাম পাশে সংস্থার নাম ও ডান পাশে সাইডবার মেনু বাটন) -->
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="brand" data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</a>
-      <nav>
-        <a href="#about">পরিচিতি</a>
-        <a href="#committee">পরিচালনা পর্ষদ</a>
-        <a href="#gallery">ফটো গ্যালারি</a>
-        <a href="#volunteer">স্বেচ্ছাসেবী</a>
-        <a href="#help">সাহায্যের আবেদন</a>
-        <a href="#contact">যোগাযোগ</a>
-      </nav>
+      <div class="brand-group">
+        <a href="#" class="brand" data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</a>
+        <span class="brand-sub" data-bind="address">কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</span>
+      </div>
+
+      <div class="header-actions">
+        <!-- ল্যাপটপ ও ডেস্কটপে দ্রুত যাওয়ার লিংক -->
+        <nav class="desktop-quick-nav" aria-label="প্রধান মেনু">
+          <a href="#about">পরিচিতি</a>
+          <a href="#committee">পরিচালনা পর্ষদ</a>
+          <a href="#gallery">গ্যালারি</a>
+          <a href="#volunteer">স্বেচ্ছাসেবী</a>
+          <a href="#help">সাহায্যের আবেদন</a>
+        </nav>
+
+        <!-- সব ডিভাইসে (ফোন, ল্যাপটপ, ডেস্কটপ) সাইডবার খোলার বাটন -->
+        <button
+          type="button"
+          id="openSidebarBtn"
+          class="sidebar-toggle-btn"
+          aria-label="সাইডবার মেনু খুলুন"
+          aria-expanded="false"
+          aria-controls="sidebarDrawer"
+        >
+          <span class="hamburger-icon">☰</span>
+          <span>মেনু</span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- সাইডবার ব্যাকড্রপ (বাইরে ক্লিক করলে সাইডবার বন্ধ হবে) -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- স্লাইড-আউট সাইডবার ড্রয়ার -->
+  <aside id="sidebarDrawer" class="sidebar-drawer" aria-label="সাইডবার নেভিগেশন" aria-hidden="true">
+    <div>
+      <div class="sidebar-header">
+        <div class="sidebar-title" data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</div>
+        <button type="button" id="closeSidebarBtn" class="sidebar-close-btn" aria-label="সাইডবার বন্ধ করুন">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#about" class="sidebar-link">🏠 পরিচিতি ও লক্ষ্য</a>
+        <a href="#committee" class="sidebar-link">👥 পরিচালনা পর্ষদ</a>
+        <a href="#gallery" class="sidebar-link">🖼️ ফটো গ্যালারি</a>
+        <a href="#volunteer" class="sidebar-link">🤝 স্বেচ্ছাসেবী আবেদন</a>
+        <a href="#help" class="sidebar-link">🆘 সাহায্যের আবেদন</a>
+        <a href="#contact" class="sidebar-link">📞 যোগাযোগ ও বিকাশ</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>অফিসিয়াল বিকাশ নম্বর:</div>
+      <strong data-bind="bkashNumber">01616-273072</strong>
+      <div data-bind="address">কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</div>
+    </div>
+  </aside>
 
   <main class="container">
     <!-- হিরো সেকশন -->
@@ -619,7 +888,7 @@
   </footer>
 
   <!-- =========================================================
-       ৯. কেন্দ্রীয় JavaScript (এক জায়গায় বদলালেই সব জায়গায় আপডেট হবে)
+       ১১. কেন্দ্রীয় JavaScript (এক জায়গায় বদলালেই সব জায়গায় আপডেট হবে)
        ========================================================= -->
   <script>
     /**
@@ -634,7 +903,7 @@
       contactEmail: "example@email.com", // প্রদর্শনের জন্য ইমেইল ঠিকানা
       facebookUrl: "https://www.facebook.com/", // আপনার ফেসবুক পেজের লিংক বসান
       googleMapsUrl: "https://maps.google.com/?q=Konagati,Dhunat,Bogura", // গুগল ম্যাপ লিংক
-      web3FormsAccessKey: "0fc1656f-f722-4786-828b-dbc14928993d", // আপনার আসল Web3Forms Access Key বসান
+      web3FormsAccessKey: "0fc1656f-f722-4786-828b-dbc14928993d", // আপনার Web3Forms Access Key
 
       /**
        * পরিচালনা পর্ষদের তালিকা:
@@ -653,8 +922,7 @@
 
       /**
        * ফটো গ্যালারি তালিকা:
-       * পরে যখন ছবি যুক্ত করবেন, তখন `imageUrl`-এর ভেতরে ছবির ফাইলের নাম (যেমন: "images/photo1.jpg")
-       * অথবা ছবির লিংক বসিয়ে দিলেই প্লেসহোল্ডার সরে গিয়ে আসল ছবি দেখাবে।
+       * পরে ছবি আপলোড করলে `imageUrl`-এর ভেতরে ছবির ফাইলের নাম (যেমন: "photo1.jpg") বসিয়ে দেবেন।
        */
       gallery: [
         {
@@ -711,7 +979,52 @@
     }
 
     /**
-     * ২. পরিচালনা পর্ষদ রেন্ডার ফাংশন:
+     * ২. হেডারের সাইডবার মেনু খোলা ও বন্ধ করার ফাংশন:
+     */
+    function setupSidebar() {
+      const openBtn = document.getElementById("openSidebarBtn");
+      const closeBtn = document.getElementById("closeSidebarBtn");
+      const drawer = document.getElementById("sidebarDrawer");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+      if (!openBtn || !closeBtn || !drawer || !backdrop) return;
+
+      function openSidebar() {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSidebar() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        openBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      openBtn.addEventListener("click", openSidebar);
+      closeBtn.addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      // সাইডবারের যেকোনো লিংকে ক্লিক করলে মেনু বন্ধ হয়ে ওই সেকশনে নিয়ে যাবে
+      sidebarLinks.forEach((link) => {
+        link.addEventListener("click", closeSidebar);
+      });
+
+      // কীবোর্ডের Escape বাটন চাপলে সাইডবার বন্ধ হবে
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) {
+          closeSidebar();
+        }
+      });
+    }
+
+    /**
+     * ৩. পরিচালনা পর্ষদ রেন্ডার ফাংশন:
      */
     function renderCommittee() {
       const container = document.getElementById("committeeList");
@@ -746,8 +1059,7 @@
     }
 
     /**
-     * ৩. ফটো গ্যালারি রেন্ডার ফাংশন:
-     * imageUrl দেওয়া থাকলে আসল ছবি দেখাবে, আর ফাঁকা থাকলে সুন্দর প্লেসহোল্ডার বক্স দেখাবে।
+     * ৪. ফটো গ্যালারি রেন্ডার ফাংশন:
      */
     function renderGallery() {
       const container = document.getElementById("galleryList");
@@ -795,7 +1107,7 @@
     }
 
     /**
-     * ৪. বিকাশ নম্বর কপি করার ফাংশন:
+     * ৫. বিকাশ নম্বর কপি করার ফাংশন:
      */
     function setupCopyBkashButton() {
       const copyBtn = document.getElementById("copyBkashBtn");
@@ -823,7 +1135,7 @@
     }
 
     /**
-     * ৫. Web3Forms সাবমিশন হ্যান্ডলার:
+     * ৬. Web3Forms সাবমিশন হ্যান্ডলার:
      */
     function setupForms() {
       const forms = document.querySelectorAll(".web3forms-form");
@@ -892,6 +1204,7 @@
     // পেজ লোড হলে সব ফাংশন চালু করা
     document.addEventListener("DOMContentLoaded", () => {
       applySiteConfig();
+      setupSidebar();
       renderCommittee();
       renderGallery();
       setupCopyBkashButton();
@@ -900,4 +1213,3 @@
   </script>
 </body>
 </html>
-
