@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>কোনাগাঁতী সমাজ কল্যান সংস্থা | মানব সেবাই আমাদের মূল লক্ষ্য</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</title>
   <style>
+    /* =========================================================
+       ১. প্রোফেশনাল কালার প্যালেট ও ভেরিয়েবল (CSS)
+       (এক জায়গায় রঙ বদলালে পুরো সাইটের থিম বদলে যাবে)
+       ========================================================= */
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #d97706;
-      --accent-light: #fef3c7;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --success: #15803d;
-      --error: #b91c1c;
-      --radius: 14px;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --primary: #047857;         /* মূল পান্না সবুজ রঙ */
+      --primary-dark: #064e3b;    /* গাঢ় ফরেস্ট গ্রিন */
+      --primary-soft: #ecfdf5;    /* হালকা সবুজ ব্যাকগ্রাউন্ড */
+      --accent: #b45309;          /* প্রোফেশনাল ওয়ার্ম অ্যাম্বার/সোনালি */
+      --accent-soft: #fef3c7;     /* হালকা সোনালি ব্যাকগ্রাউন্ড */
+      --bg: #f1f5f9;              /* চোখের আরামদায়ক হালকা স্লেট ব্যাকগ্রাউন্ড */
+      --card: #ffffff;            /* কার্ডের সাদা ব্যাকগ্রাউন্ড */
+      --text: #0f172a;            /* গাঢ় চারকোল লেখার রঙ */
+      --muted: #475569;           /* সাবটাইটেল ও সহায়ক লেখার রঙ */
+      --border: #cbd5e1;          /* পরিচ্ছন্ন বর্ডার রঙ */
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
     }
 
     * {
@@ -36,950 +38,864 @@
     }
 
     body {
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
 
-    /* Navbar */
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =========================================================
+       ২. হেডার ও ন্যাভিগেশন
+       ========================================================= */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
 
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .brand-text strong {
-      display: block;
-      font-size: 1.05rem;
-      line-height: 1.25;
+      font-size: 1.18rem;
+      font-weight: 800;
       color: var(--primary-dark);
-    }
-
-    .brand-text span {
-      font-size: 0.8rem;
-      color: var(--muted);
+      letter-spacing: -0.2px;
+      text-decoration: none !important;
     }
 
     nav {
       display: flex;
-      align-items: center;
-      gap: 1rem;
+      gap: 16px;
       flex-wrap: wrap;
+      font-size: 0.94rem;
     }
 
     nav a {
-      text-decoration: none;
       color: var(--text);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.2s;
+      padding: 4px 2px;
+      transition: color 0.2s ease;
     }
 
     nav a:hover {
       color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       ৩. হিরো ব্যানার ও বাটন স্টাইল
+       ========================================================= */
+    .hero {
+      background: linear-gradient(135deg, #022c22 0%, var(--primary-dark) 55%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 52px 24px;
+      border-radius: 16px;
+      margin: 22px 0;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(6, 78, 59, 0.18);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fde68a;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(253, 230, 138, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.95rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: #e2e8f0;
+      font-size: 1.02rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.72rem 1.35rem;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.98rem;
+      padding: 10px 20px;
+      border-radius: 8px;
       font-weight: 600;
-      text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+      font-size: 0.95rem;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
     }
 
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-dark);
-    }
-
-    .btn-accent {
-      background-color: var(--accent);
-      color: #fff;
-    }
-
-    .btn-accent:hover:not(:disabled) {
-      background-color: #b45309;
+    .btn-light:hover {
+      background: var(--primary-soft);
     }
 
     .btn-outline {
-      background-color: #fff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--primary);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
-    .btn-outline:hover:not(:disabled) {
-      background-color: var(--primary-light);
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
 
-    .menu-toggle {
-      display: none;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: none;
-      border-radius: 8px;
-      padding: 0.5rem 0.75rem;
-      font-size: 1.15rem;
-      cursor: pointer;
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
     }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #0f766e 0%, #134e4a 60%, #1e293b 100%);
-      color: #fff;
-      padding: 4.25rem 1.25rem;
+    .btn-primary:hover {
+      background: var(--primary-dark);
     }
 
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 2rem;
-      align-items: center;
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fef3c7;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.9rem;
+    .btn-accent:hover {
+      background: #92400e;
     }
 
-    .hero h1 {
-      font-size: clamp(1.9rem, 4vw, 2.85rem);
-      line-height: 1.25;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: #e2e8f0;
-      margin-bottom: 1.6rem;
-      max-width: 620px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .hero-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.75rem;
-      color: #fde68a;
-    }
-
-    .hero-card blockquote {
-      font-size: 0.98rem;
-      color: #f8fafc;
-      border-left: 3px solid #fbbf24;
-      padding-left: 0.9rem;
-    }
-
-    /* Sections */
-    section {
-      padding: 3.75rem 1.25rem;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
-      color: var(--primary-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header p {
-      color: var(--muted);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
-    }
-
+    /* =========================================================
+       ৪. সাধারণ কার্ড ও গ্রিড লেআউট
+       ========================================================= */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin: 22px 0;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
+      border-radius: 14px;
+      padding: 22px;
       box-shadow: var(--shadow);
     }
 
-    .card h3 {
-      font-size: 1.2rem;
+    .card h2, .card h3 {
+      margin-bottom: 10px;
       color: var(--primary-dark);
-      margin-bottom: 0.55rem;
     }
 
-    /* Impact Stats */
-    .impact-section {
-      background: var(--primary-light);
+    .muted {
+      color: var(--muted);
+      font-size: 0.93rem;
     }
 
-    .stat-box {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 1.6rem 1.2rem;
-      text-align: center;
-      border: 1px solid #99f6e4;
+    .section-block {
+      margin: 24px 0;
     }
 
-    .stat-number {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      color: var(--text);
-      font-weight: 600;
-      margin-top: 0.35rem;
-    }
-
-    /* List */
-    .styled-list {
-      list-style: none;
-      margin-top: 0.5rem;
-    }
-
-    .styled-list li {
-      padding-left: 1.4rem;
-      position: relative;
-      margin-bottom: 0.5rem;
-    }
-
-    .styled-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    /* Donation Box */
-    .donation-highlight {
-      background: var(--accent-light);
-      border: 1px solid #fcd34d;
-      border-radius: 12px;
-      padding: 1.1rem;
-      margin: 1rem 0;
+    .section-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
 
-    .bkash-number {
+    .section-title {
       font-size: 1.35rem;
-      font-weight: 700;
-      color: #92400e;
-      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      margin-bottom: 0;
     }
 
-    /* Forms */
+    /* =========================================================
+       ৫. পরিচালনা পর্ষদ কার্ড ডিজাইন
+       ========================================================= */
+    .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      background: #ffffff;
+    }
+
+    .member-role {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .member-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .member-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* =========================================================
+       ৬. ফটো গ্যালারি সেকশন (ছবি দেওয়ার আগে প্লেসহোল্ডার দেখাবে)
+       ========================================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: var(--primary-soft);
+    }
+
+    /* যখন এখনো আসল ছবি বসানো হয়নি, তখন এই সুন্দর প্লেসহোল্ডার বক্স দেখাবে */
+    .gallery-placeholder {
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(135deg, var(--primary-soft), #e2e8f0);
+      border-bottom: 1px dashed #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--primary-dark);
+    }
+
+    .gallery-placeholder span {
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .gallery-placeholder small {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+    }
+
+    .gallery-caption h4 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       ৭. ফর্ম ডিজাইন ও স্ট্যাটাস মেসেজ
+       ========================================================= */
     .form-group {
-      margin-bottom: 1rem;
+      margin-bottom: 13px;
     }
 
     label {
       display: block;
+      font-size: 0.9rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
-      font-size: 0.95rem;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 0.72rem 0.9rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      background: #fff;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
     }
 
-    textarea {
-      min-height: 105px;
-      resize: vertical;
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
     }
 
     .form-status {
-      margin-top: 0.85rem;
-      padding: 0.8rem 1rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.94rem;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
       display: none;
     }
 
     .form-status.success {
       display: block;
-      background: #dcfce7;
-      color: var(--success);
-      border: 1px solid #86efac;
+      background: var(--success-bg);
+      color: var(--success-text);
     }
 
     .form-status.error {
       display: block;
-      background: #fee2e2;
-      color: var(--error);
-      border: 1px solid #fca5a5;
+      background: var(--error-bg);
+      color: var(--error-text);
     }
 
-    /* Gallery Placeholder Cards */
-    .media-box {
-      border: 1.5px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 1.25rem;
-      background: #f8fafc;
-      margin-top: 0.75rem;
+    .bkash-box {
+      background: var(--accent-soft);
+      border: 1px solid #fcd34d;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 10px 0;
     }
 
-    .media-box strong {
-      display: block;
-      color: var(--text);
-      margin-bottom: 0.25rem;
+    .bkash-number {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #92400e;
     }
 
-    .media-box span {
-      font-size: 0.9rem;
-      color: var(--muted);
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    /* Footer */
+    /* =========================================================
+       ৮. ফুটার
+       ========================================================= */
     footer {
+      margin-top: 36px;
+      padding: 24px 0;
       background: #0f172a;
-      color: #e2e8f0;
-      padding: 2.75rem 1.25rem 1.5rem;
-    }
-
-    .footer-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    footer h4 {
-      color: #fff;
-      margin-bottom: 0.7rem;
-      font-size: 1.08rem;
-    }
-
-    footer p,
-    footer li {
-      font-size: 0.93rem;
       color: #cbd5e1;
-      list-style: none;
-      margin-bottom: 0.35rem;
-    }
-
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 1.25rem auto 0;
       text-align: center;
-      font-size: 0.88rem;
-      color: #94a3b8;
+      font-size: 0.92rem;
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-inner,
-      .grid-3,
-      .grid-2,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+    footer strong {
+      color: #ffffff;
+    }
 
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 0.75rem;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .nav-container {
-        flex-wrap: wrap;
-      }
+    footer .muted {
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- হেডার -->
   <header>
-    <div class="nav-container">
-      <a href="#home" class="brand">
-        <div class="brand-logo">কো</div>
-        <div class="brand-text">
-          <strong>কোনাগাঁতী সমাজ কল্যান সংস্থা</strong>
-          <span>কোনাগাতী, ধুনট, বগুড়া</span>
-        </div>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন">☰</button>
-
-      <nav id="navMenu">
-        <a href="#home">হোম</a>
-        <a href="#about">আমাদের সম্পর্কে</a>
-        <a href="#projects">কার্যক্রম</a>
-        <a href="#donate">অনুদান</a>
+    <div class="container nav-wrap">
+      <a href="#" class="brand" data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</a>
+      <nav>
+        <a href="#about">পরিচিতি</a>
+        <a href="#committee">পরিচালনা পর্ষদ</a>
+        <a href="#gallery">ফটো গ্যালারি</a>
         <a href="#volunteer">স্বেচ্ছাসেবী</a>
         <a href="#help">সাহায্যের আবেদন</a>
-        <a href="#gallery">গ্যালারি</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Home / Hero -->
-  <section class="hero" id="home">
-    <div class="hero-inner">
-      <div>
-        <span class="badge">স্লোগান: মানব সেবাই আমাদের মূল লক্ষ্য</span>
-        <h1>মানব সেবাই আমাদের মূল লক্ষ্য।</h1>
-        <p>
-          ক্ষুধা, দারিদ্র্য ও সামাজিক অসংগতির বিরুদ্ধে কোনাগাতী, ধুনট ও বগুড়াবাসীর কল্যাণে আমাদের নিরন্তর সংগ্রাম।
-        </p>
-        <div class="hero-actions">
-          <a href="#donate" class="btn btn-accent">অনুদান দিন</a>
-          <a href="#volunteer" class="btn btn-outline">আমাদের সাথে যুক্ত হন</a>
-        </div>
+  <main class="container">
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+      <div class="hero-badge">অলাভজনক সামাজিক ও মানবিক সংগঠন</div>
+      <h1 data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</h1>
+      <p data-bind="tagline">মানবতার সেবায় ঐক্যবদ্ধ—কোনাগাতী, ধুনট, বগুড়ার সামাজিক ও কল্যাণমূলক উদ্যোগ।</p>
+      <div class="btn-group">
+        <a href="#volunteer" class="btn btn-light">স্বেচ্ছাসেবী হোন</a>
+        <a href="#help" class="btn btn-outline">সাহায্যের জন্য আবেদন</a>
       </div>
+    </section>
 
-      <div class="hero-card">
-        <h3>আমাদের সম্পর্কে সংক্ষেপ</h3>
-        <blockquote>
-          "মানব সেবাই আমাদের মূল লক্ষ্য—এই আদর্শকে সামনে রেখে আমরা বিশ্বাস করি, ছোট ছোট ইতিবাচক পদক্ষেপই সমাজ বদলে দিতে পারে। অলাভজনক সামাজিক সংগঠন হিসেবে কোনাগাঁতী সমাজ কল্যান সংস্থার লক্ষ্য সমাজের অসহায় মানুষের পাশে দাঁড়ানো এবং একটি সুন্দর, নিরাপদ ও সুশিক্ষিত সমাজ গড়ে তোলা।"
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Focus -->
-  <section id="focus">
-    <div class="container">
-      <div class="section-header">
-        <h2>আমাদের মূল স্তম্ভসমূহ</h2>
-        <p>মানবিক সহায়তা, সামাজিক সংস্কার এবং যুব নেতৃত্বের মাধ্যমে আমরা একটি সুস্থ ও সহানুভূতিশীল সমাজ গড়তে কাজ করছি।</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>দরিদ্র ও দুস্থ সহায়তা</h3>
-          <p>অসহায় ও নিম্ন আয়ের পরিবারের মাঝে খাদ্য সামগ্রী বিতরণ, শীতবস্ত্র প্রদান এবং জরুরি চিকিৎসা সহায়তা।</p>
-        </div>
-        <div class="card">
-          <h3>সামাজিক সচেতনতা ও সংস্কার</h3>
-          <p>মাদকবিরোধী অভিযান, এলাকাভিত্তিক পরিচ্ছন্নতা অভিযান এবং ইভটিজিং প্রতিরোধে জনসচেতনতা তৈরি।</p>
-        </div>
-        <div class="card">
-          <h3>একতা ও যুব নেতৃত্ব</h3>
-          <p>তরুণ সমাজকে ঐক্যবদ্ধ করে ইতিবাচক ও কল্যাণমূলক সামাজিক কাজে সক্রিয়ভাবে যুক্ত করা।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Impact Stats -->
-  <section class="impact-section" id="impact">
-    <div class="container">
-      <div class="section-header">
-        <h2>আমাদের ইমপ্যাক্ট ও পরিসংখ্যান</h2>
-        <p>স্বেচ্ছাসেবী ও শুভাকাঙ্ক্ষীদের সম্মিলিত প্রচেষ্টায় অর্জিত উল্লেখযোগ্য মাইলফলক।</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="stat-box">
-          <div class="stat-number">১,০০০+</div>
-          <div class="stat-label">পরিবারকে খাদ্য সহায়তা প্রদান</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">৫০+</div>
-          <div class="stat-label">সফল সামাজিক সচেতনতামূলক প্রজেক্ট</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">২০০+</div>
-          <div class="stat-label">সক্রিয় স্বেচ্ছাসেবী</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. About Us -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
+    <!-- পরিচিতি ও অনুদান/যোগাযোগ কার্ড -->
+    <section id="about" class="grid-2">
+      <div class="card">
         <h2>আমাদের সম্পর্কে</h2>
-        <p>কোনাগাঁতী সমাজ কল্যান সংস্থা — কোনাগাতী, ধুনট, বগুড়া।</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>আমাদের রূপকল্প (Vision)</h3>
-          <p>
-            এমন একটি আদর্শ সমাজ গড়ে তোলা যেখানে কোনো মানুষ মৌলিক অধিকার থেকে বঞ্চিত হবে না এবং তরুণ সমাজ থাকবে মাদকমুক্ত, শিক্ষিত ও সুসংগঠিত।
-          </p>
-
-          <h3 style="margin-top: 1.25rem;">আমাদের উদ্দেশ্য (Mission)</h3>
-          <ul class="styled-list">
-            <li>দুস্থ ও অসহায় পরিবারের জীবনযাত্রার মান উন্নয়নে কাজ করা।</li>
-            <li>সামাজিকভাবে ক্ষতিকর যেকোনো কর্মকাণ্ড ও অসংগতির বিরুদ্ধে সোচ্চার হওয়া।</li>
-            <li>আত্মমানবতার সেবায় তরুণ ও যুবসমাজকে উদ্বুদ্ধ করা।</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>কার্যনির্বাহী কমিটি / পরিচালনা পর্ষদ</h3>
-          <p style="margin-bottom: 0.9rem; color: var(--muted);">
-            সংগঠনের কার্যক্রম সুষ্ঠুভাবে পরিচালনার দায়িত্বে রয়েছেন:
-          </p>
-          <ul class="styled-list">
-            <li><strong>সভাপতি:</strong> হাফিজুর রহমান</li>
-            <li><strong>সাধারণ সম্পাদক:</strong> আজিজ</li>
-          </ul>
-          <div class="media-box">
-            <strong>উপদেষ্টা ও অন্যান্য সদস্যবৃন্দ</strong>
-            <span>ভবিষ্যতে এখানে সভাপতি ও সাধারণ সম্পাদকের ছবিসহ উপদেষ্টা পরিষদ ও অন্যান্য কার্যনির্বাহী সদস্যদের তথ্য যুক্ত করা যাবে।</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Projects -->
-  <section id="projects" style="background: #f1f5f9;">
-    <div class="container">
-      <div class="section-header">
-        <h2>কার্যক্রম ও প্রজেক্টসমূহ</h2>
-        <p>স্থানীয় মানুষের চাহিদা ও সামাজিক বাস্তবতার ওপর ভিত্তি করে আমাদের নিয়মিত কার্যক্রম পরিচালিত হয়।</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>জরুরি ত্রাণ ও খাদ্য সহায়তা</h3>
-          <p>প্রাকৃতিক দুর্যোগ, ঈদ কিংবা অভাবগ্রস্ত সময়ে অসহায় ও নিম্ন আয়ের পরিবারের মাঝে খাদ্য সামগ্রী সরবরাহ।</p>
-        </div>
-        <div class="card">
-          <h3>স্বাস্থ্য ও চিকিৎসা সেবা</h3>
-          <p>এলাকার সাধারণ মানুষের জন্য ফ্রি মেডিকেল ক্যাম্প এবং বিনামূল্যে প্রয়োজনীয় ওষুধ বিতরণ।</p>
-        </div>
-        <div class="card">
-          <h3>মাদকমুক্ত সমাজ গঠন</h3>
-          <p>যুব সমাজকে খেলাধুলা ও সামাজিক কাজে উদ্বুদ্ধকরণ এবং মাদকবিরোধী সচেতনতামূলক সেমিনার আয়োজন।</p>
-        </div>
-        <div class="card">
-          <h3>শিক্ষা সহায়তা</h3>
-          <p>দরিদ্র ও মেধাবী শিক্ষার্থীদের মাঝে বই, খাতা ও প্রয়োজনীয় শিক্ষা উপকরণ বিতরণ।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Donate Now -->
-  <section id="donate">
-    <div class="container">
-      <div class="section-header">
-        <h2>অনুদান ও সহায়তা দিন</h2>
-        <p>আপনার সামান্য অনুদান বদলে দিতে পারে একটি অসহায় পরিবারের জীবন!</p>
-      </div>
-
-      <div class="card" style="max-width: 780px; margin: 0 auto;">
-        <h3>অনুদান পাঠানোর মাধ্যম</h3>
-        <div class="donation-highlight">
-          <div>
-            <div style="font-weight: 600;">বিকাশ (bKash)</div>
-            <div class="bkash-number" id="bkashNumber">01308275350</div>
-          </div>
-          <button type="button" class="btn btn-primary" id="copyBkashBtn">নম্বর কপি করুন</button>
-        </div>
-        <p style="font-size: 0.92rem; color: var(--muted);">
-          নোট: অনুদান পাঠানোর পর রেফারেন্সে আপনার নাম বা প্রজেক্টের নাম উল্লেখ করুন। ভবিষ্যতে নগদ, রকেট বা ব্যাংক অ্যাকাউন্ট যুক্ত হলে এখানে আপডেট করা হবে।
+        <p>
+          <strong data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</strong> একটি অলাভজনক সামাজিক সংগঠন।
+          এলাকার অসহায় মানুষের পাশে দাঁড়ানো, শিক্ষাবান্ধব সহায়তা, জরুরি ত্রাণ ও জনকল্যাণমূলক কার্যক্রমে আমরা কাজ করি।
+        </p>
+        <p class="muted" style="margin-top: 12px;">
+          <strong>ঠিকানা:</strong> <span data-bind="address">কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</span>
         </p>
       </div>
-    </div>
-  </section>
 
-  <!-- 5. Volunteer & 6. Request for Help Forms (Web3Forms Enabled) -->
-  <section id="volunteer" style="background: #f1f5f9;">
-    <div class="container">
-      <div class="section-header">
-        <h2>স্বেচ্ছাসেবী নিবন্ধন ও সাহায্যের আবেদন</h2>
-        <p>ফর্ম পূরণ করলে আপনার পাঠানো তথ্য সরাসরি আমাদের ইমেইলে পৌঁছে যাবে।</p>
-      </div>
-
-      <div class="grid-2">
-        <!-- 5. Volunteer Form -->
-        <div class="card">
-          <h3>আমাদের সাথে যুক্ত হন (স্বেচ্ছাসেবী ফর্ম)</h3>
-          <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
-            কোনাগাঁতী সমাজ কল্যান সংস্থার স্বেচ্ছাসেবী হিসেবে যুক্ত হতে নিচের ফর্মটি পূরণ করুন:
-          </p>
-
-          <form id="volunteerForm" class="web3forms-form">
-            <input type="hidden" name="access_key" value="0fc1656f-f722-4786-828b-dbc14928993d" />
-            <input type="hidden" name="subject" value="নতুন স্বেচ্ছাসেবী আবেদন - কোনাগাঁতী সমাজ কল্যান সংস্থা" />
-            <input type="hidden" name="from_name" value="কোনাগাঁতী সমাজ কল্যান সংস্থা ওয়েবসাইট" />
-            <input type="checkbox" name="botcheck" style="display: none;" />
-
-            <div class="form-group">
-              <label for="volName">পূর্ণ নাম *</label>
-              <input type="text" id="volName" name="name" required placeholder="আপনার পূর্ণ নাম লিখুন" />
-            </div>
-
-            <div class="form-group">
-              <label for="volPhone">ফোন নম্বর *</label>
-              <input type="tel" id="volPhone" name="phone" required placeholder="যেমন: 017XXXXXXXX" />
-            </div>
-
-            <div class="form-group">
-              <label for="volEmail">ইমেইল (যদি থাকে)</label>
-              <input type="email" id="volEmail" name="email" placeholder="example@email.com" />
-            </div>
-
-            <div class="form-group">
-              <label for="volAddress">ঠিকানা *</label>
-              <input type="text" id="volAddress" name="address" required placeholder="গ্রাম, ইউনিয়ন, থানা ও জেলা" />
-            </div>
-
-            <div class="form-group">
-              <label for="volQualification">পেশা / শিক্ষাগত যোগ্যতা *</label>
-              <input type="text" id="volQualification" name="qualification" required placeholder="যেমন: শিক্ষার্থী / শিক্ষক / ব্যবসায়ী" />
-            </div>
-
-            <div class="form-group">
-              <label for="volReason">কেন আমাদের সাথে কাজ করতে চান? *</label>
-              <textarea id="volReason" name="message" required placeholder="সংক্ষেপে আপনার আগ্রহ ও প্রত্যাশা লিখুন..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="width: 100%;">আবেদন জমা দিন</button>
-            <div class="form-status" role="status" aria-live="polite"></div>
-          </form>
+      <div id="contact" class="card">
+        <h3>যোগাযোগ ও অনুদান (bKash)</h3>
+        <div class="bkash-box">
+          <div class="muted" style="font-size: 0.85rem;">অফিসিয়াল বিকাশ নম্বর:</div>
+          <div class="bkash-number" data-bind="bkashNumber">01616-273072</div>
         </div>
-
-        <!-- 6. Request for Help Form -->
-        <div class="card" id="help">
-          <h3>সাহায্যের আবেদন ফর্ম</h3>
-          <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
-            অসহায় পরিবারের জরুরি সহায়তা প্রয়োজন হলে বা কোনো সামাজিক সমস্যা রিপোর্ট করতে নিচের ফর্মটি পূরণ করুন:
-          </p>
-
-          <form id="helpForm" class="web3forms-form">
-            <input type="hidden" name="access_key" value="0fc1656f-f722-4786-828b-dbc14928993d" />
-            <input type="hidden" name="subject" value="নতুন সাহায্যের আবেদন / রিপোর্ট - কোনাগাঁতী সমাজ কল্যান সংস্থা" />
-            <input type="hidden" name="from_name" value="কোনাগাঁতী সমাজ কল্যান সংস্থা ওয়েবসাইট" />
-            <input type="checkbox" name="botcheck" style="display: none;" />
-
-            <div class="form-group">
-              <label for="helpName">আবেদনকারীর নাম *</label>
-              <input type="text" id="helpName" name="name" required placeholder="আবেদনকারীর নাম লিখুন" />
-            </div>
-
-            <div class="form-group">
-              <label for="helpPhone">যোগাযোগের নম্বর *</label>
-              <input type="tel" id="helpPhone" name="phone" required placeholder="মোবাইল নম্বর লিখুন" />
-            </div>
-
-            <div class="form-group">
-              <label for="helpArea">ঠিকানাসহ এলাকার নাম *</label>
-              <input type="text" id="helpArea" name="area" required placeholder="যেমন: কোনাগাতী, ধুনট, বগুড়া" />
-            </div>
-
-            <div class="form-group">
-              <label for="helpType">কী ধরনের সাহায্য প্রয়োজন? *</label>
-              <select id="helpType" name="help_type" required>
-                <option value="">নির্বাচন করুন</option>
-                <option value="চিকিৎসা">চিকিৎসা</option>
-                <option value="খাদ্য">খাদ্য</option>
-                <option value="শিক্ষা সহায়তা">শিক্ষা সহায়তা</option>
-                <option value="সামাজিক সমস্যা">সামাজিক সমস্যা</option>
-                <option value="অন্যান্য">অন্যান্য</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="helpDetails">সমস্যার বিস্তারিত বিবরণ *</label>
-              <textarea id="helpDetails" name="message" required placeholder="পরিস্থিতি বা সমস্যার বিস্তারিত তথ্য লিখুন..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-accent" style="width: 100%;">Submit Application</button>
-            <div class="form-status" role="status" aria-live="polite"></div>
-          </form>
+        <div class="copy-row">
+          <button type="button" id="copyBkashBtn" class="btn btn-accent">বিকাশ নম্বর কপি করুন</button>
+          <a id="facebookLink" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--border);">ফেসবুক পেজ</a>
+          <a id="mapLink" href="#" target="_blank" rel="noopener" class="btn btn-outline" style="color: var(--primary-dark); border-color: var(--border);">Google Maps</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Gallery & Media -->
-  <section id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2>গ্যালারি ও মিডিয়া</h2>
-        <p>আমাদের সামাজিক কার্যক্রম, সচেতনতা প্রজেক্ট এবং গণমাধ্যমের সংক্ষিপ্ত পরিচিতি।</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>ছবি গ্যালারি</h3>
-          <p>বিগত সব প্রজেক্টের স্পষ্ট ছবি এখানে সংরক্ষণ ও প্রদর্শন করা হবে।</p>
-          <div class="media-box">
-            <strong>খাদ্য ও শীতবস্ত্র বিতরণ</strong>
-            <span>কোনাগাতী ও ধুনট এলাকার প্রজেক্টের ছবি যুক্ত হবে।</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>ভিডিও গ্যালারি</h3>
-          <p>সামাজিক সচেতনতামূলক শর্ট ভিডিও এবং বিভিন্ন ইভেন্টের হাইলাইটস।</p>
-          <div class="media-box">
-            <strong>সচেতনতা ও ইভেন্ট ভিডিও</strong>
-            <span>ইউটিউব বা ফেসবুক ভিডিও লিংক/এম্বেড যুক্ত করা যাবে।</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>সংবাদ ও মিডিয়া</h3>
-          <p>বিভিন্ন পত্রিকায় প্রকাশিত সংগঠনের কাজের নিউজ কভারেজ ও প্রতিবেদন।</p>
-          <div class="media-box">
-            <strong>প্রেস ও নিউজ কভারেজ</strong>
-            <span>স্থানীয় ও জাতীয় পত্রিকার সংবাদ লিংক/কাটিং যুক্ত হবে।</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Contact Us -->
-  <footer id="contact">
-    <div class="footer-grid">
-      <div>
-        <h4>কোনাগাঁতী সমাজ কল্যান সংস্থা</h4>
-        <p>স্লোগান: মানব সেবাই আমাদের মূল লক্ষ্য।</p>
-        <p>কোনাগাতী, ধুনট, বগুড়া এলাকার একটি অরাজনৈতিক ও অলাভজনক সামাজিক সংগঠন।</p>
-      </div>
-
-      <div>
-        <h4>যোগাযোগ</h4>
-        <ul>
-          <li><strong>ঠিকানা:</strong> কোনাগাতী, ধুনট, বগুড়া।</li>
-          <li><strong>ফোন:</strong> 01308275350</li>
-          <li><strong>ইমেইল:</strong> info@konagatisamajkallyan.org</li>
-          <li><strong>ফেসবুক:</strong> ফেসবুক পেজ লিংক সংযুক্ত হবে</li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>গুগল ম্যাপ ও অবস্থান</h4>
-        <p>এলাকা: কোনাগাতী, ধুনট, বগুড়া, বাংলাদেশ।</p>
-        <p style="font-size: 0.85rem; color: #94a3b8;">
-          (লাইভ সাইটে এখানে কোনাগাতী, ধুনট, বগুড়ার Google Map Embed কোড যুক্ত করা যাবে।)
+        <p class="muted" style="margin-top: 12px;">
+          <strong>ইমেইল:</strong> <span data-bind="contactEmail">example@email.com</span>
         </p>
       </div>
-    </div>
+    </section>
 
-    <div class="footer-bottom">
-      © ২০২৬ কোনাগাঁতী সমাজ কল্যান সংস্থা। সর্বস্বত্ব সংরক্ষিত।
+    <!-- পরিচালনা পর্ষদ সেকশন -->
+    <section id="committee" class="section-block card">
+      <div class="section-header">
+        <h2 class="section-title">পরিচালনা পর্ষদ</h2>
+        <span class="muted">সংস্থার সার্বিক কার্যক্রম পরিচালনাকারী দায়িত্বশীলবৃন্দ</span>
+      </div>
+      <div id="committeeList" class="committee-grid"></div>
+    </section>
+
+    <!-- ফটো গ্যালারি সেকশন (পরে ছবি যুক্ত করার জায়গা) -->
+    <section id="gallery" class="section-block card">
+      <div class="section-header">
+        <h2 class="section-title">কার্যক্রমের ফটো গ্যালারি</h2>
+        <span class="muted">সংস্থার সামাজিক ও মানবিক উদ্যোগের স্থিরচিত্র</span>
+      </div>
+      <div id="galleryList" class="gallery-grid"></div>
+    </section>
+
+    <!-- স্বেচ্ছাসেবী ও সাহায্যের আবেদন ফর্ম -->
+    <section class="grid-2">
+      <!-- ফর্ম ১: স্বেচ্ছাসেবী ফর্ম -->
+      <div id="volunteer" class="card">
+        <h3>স্বেচ্ছাসেবী হিসেবে যুক্ত হোন</h3>
+        <p class="muted" style="margin-bottom: 12px;">
+          সংস্থার কার্যক্রমে স্বেচ্ছাসেবক হিসেবে কাজ করতে নিচের ফর্মটি পূরণ করুন।
+        </p>
+        <form class="web3forms-form" data-form-type="স্বেচ্ছাসেবী আবেদন">
+          <input type="hidden" name="access_key" class="js-access-key" value="" />
+          <input type="hidden" name="subject" value="নতুন স্বেচ্ছাসেবী আবেদন - কোনাগাঁতী সমাজ কল্যান সংস্থা" />
+          <input type="hidden" name="form_type" value="স্বেচ্ছাসেবী আবেদন" />
+
+          <div class="form-group">
+            <label for="vol-name">আপনার নাম *</label>
+            <input type="text" id="vol-name" name="name" required placeholder="পূর্ণ নাম লিখুন" />
+          </div>
+
+          <div class="form-group">
+            <label for="vol-phone">মোবাইল নম্বর *</label>
+            <input type="tel" id="vol-phone" name="phone" required placeholder="01XXXXXXXXX" />
+          </div>
+
+          <div class="form-group">
+            <label for="vol-msg">কীভাবে যুক্ত হতে চান?</label>
+            <textarea id="vol-msg" name="message" rows="3" placeholder="আপনার আগ্রহ বা দক্ষতার কথা লিখুন"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">আবেদন পাঠান</button>
+          <div class="form-status" role="alert"></div>
+        </form>
+      </div>
+
+      <!-- ফর্ম ২: সাহায্যের আবেদন ফর্ম -->
+      <div id="help" class="card">
+        <h3>সাহায্যের আবেদন</h3>
+        <p class="muted" style="margin-bottom: 12px;">
+          জরুরি সহায়তা বা সহযোগিতার প্রয়োজন হলে সংক্ষেপে তথ্য দিন।
+        </p>
+        <form class="web3forms-form" data-form-type="সাহায্যের আবেদন">
+          <input type="hidden" name="access_key" class="js-access-key" value="" />
+          <input type="hidden" name="subject" value="নতুন সাহায্যের আবেদন - কোনাগাঁতী সমাজ কল্যান সংস্থা" />
+          <input type="hidden" name="form_type" value="সাহায্যের আবেদন" />
+
+          <div class="form-group">
+            <label for="help-name">আবেদনকারীর নাম *</label>
+            <input type="text" id="help-name" name="name" required placeholder="নাম লিখুন" />
+          </div>
+
+          <div class="form-group">
+            <label for="help-phone">যোগাযোগের নম্বর *</label>
+            <input type="tel" id="help-phone" name="phone" required placeholder="01XXXXXXXXX" />
+          </div>
+
+          <div class="form-group">
+            <label for="help-msg">সাহায্যের বিবরণ *</label>
+            <textarea id="help-msg" name="message" rows="3" required placeholder="কী ধরনের সহায়তা প্রয়োজন তা লিখুন"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">আবেদন জমা দিন</button>
+          <div class="form-status" role="alert"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ফুটার -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="currentYear"></span> <strong data-bind="orgName">কোনাগাঁতী সমাজ কল্যান সংস্থা</strong>। সর্বস্বত্ব সংরক্ষিত।
+      </p>
+      <p class="muted" style="margin-top: 6px;">
+        <span data-bind="address">কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া</span> • বিকাশ: <span data-bind="bkashNumber">01616-273072</span>
+      </p>
     </div>
   </footer>
 
+  <!-- =========================================================
+       ৯. কেন্দ্রীয় JavaScript (এক জায়গায় বদলালেই সব জায়গায় আপডেট হবে)
+       ========================================================= -->
   <script>
-    // Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
+    /**
+     * এখানেই সংস্থার সব প্রধান তথ্য, পরিচালনা পর্ষদ এবং ফটো গ্যালারির তথ্য রাখুন।
+     * নিচের যেকোনো তথ্য পরিবর্তন করলে পুরো ওয়েবসাইটে তা স্বয়ংক্রিয়ভাবে আপডেট হয়ে যাবে।
+     */
+    const SITE_CONFIG = {
+      orgName: "কোনাগাঁতী সমাজ কল্যান সংস্থা",
+      tagline: "মানবতার সেবায় ঐক্যবদ্ধ—কোনাগাতী, ধুনট, বগুড়ার সামাজিক ও কল্যাণমূলক উদ্যোগ।",
+      address: "কোনাগাতী, গোপালনগর ইউনিয়ন, ধুনট, বগুড়া",
+      bkashNumber: "01616-273072",
+      contactEmail: "example@email.com", // প্রদর্শনের জন্য ইমেইল ঠিকানা
+      facebookUrl: "https://www.facebook.com/", // আপনার ফেসবুক পেজের লিংক বসান
+      googleMapsUrl: "https://maps.google.com/?q=Konagati,Dhunat,Bogura", // গুগল ম্যাপ লিংক
+      web3FormsAccessKey: "0fc1656f-f722-4786-828b-dbc14928993d", // আপনার আসল Web3Forms Access Key বসান
 
-    menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
+      /**
+       * পরিচালনা পর্ষদের তালিকা:
+       */
+      committee: [
+        { role: "সভাপতি", name: "মো: হাফিজুর রহমান", note: "" },
+        { role: "সহ-সভাপতি", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "সাধারণ সম্পাদক", name: "আব্দুল আজিজ", note: "" },
+        { role: "যুগ্ম সাধারণ সম্পাদক", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "সাংগঠনিক সম্পাদক", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "কোষাধ্যক্ষ", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "প্রচার ও প্রকাশনা সম্পাদক", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "সমাজকল্যাণ ও ত্রাণ সম্পাদক", name: "নাম যুক্ত করা হবে", note: "" },
+        { role: "কার্যনির্বাহী সদস্য", name: "নাম যুক্ত করা হবে", note: "" }
+      ],
 
-    navMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
+      /**
+       * ফটো গ্যালারি তালিকা:
+       * পরে যখন ছবি যুক্ত করবেন, তখন `imageUrl`-এর ভেতরে ছবির ফাইলের নাম (যেমন: "images/photo1.jpg")
+       * অথবা ছবির লিংক বসিয়ে দিলেই প্লেসহোল্ডার সরে গিয়ে আসল ছবি দেখাবে।
+       */
+      gallery: [
+        {
+          imageUrl: "",
+          title: "জরুরি ত্রাণ ও সহায়তা বিতরণ",
+          caption: "অসহায় ও দুস্থ পরিবারের মাঝে খাদ্যসামগ্রী বিতরণ কার্যক্রম (ছবি শীঘ্রই যুক্ত হবে)"
+        },
+        {
+          imageUrl: "",
+          title: "শিক্ষা সহায়তা ও উপকরণ বিতরণ",
+          caption: "এলাকার শিক্ষার্থীদের মাঝে বই-খাতা ও শিক্ষা উপকরণ প্রদান (ছবি শীঘ্রই যুক্ত হবে)"
+        },
+        {
+          imageUrl: "",
+          title: "শীতবস্ত্র বিতরণ কর্মসূচি",
+          caption: "শীতার্ত মানুষের মাঝে কম্বল ও শীতবস্ত্র বিতরণ (ছবি শীঘ্রই যুক্ত হবে)"
+        },
+        {
+          imageUrl: "",
+          title: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা",
+          caption: "কোনাগাতী এলাকায় সবুজায়ন ও সামাজিক সচেতনতা কার্যক্রম (ছবি শীঘ্রই যুক্ত হবে)"
+        }
+      ]
+    };
+
+    /**
+     * ১. ডাটা বাইন্ডিং ফাংশন:
+     */
+    function applySiteConfig() {
+      const boundElements = document.querySelectorAll("[data-bind]");
+      boundElements.forEach((el) => {
+        const key = el.getAttribute("data-bind");
+        if (SITE_CONFIG[key] !== undefined) {
+          el.textContent = SITE_CONFIG[key];
+        }
       });
-    });
 
-    // Copy bKash Number
-    const copyBkashBtn = document.getElementById('copyBkashBtn');
-    const bkashNumber = document.getElementById('bkashNumber').textContent.trim();
+      document.title = SITE_CONFIG.orgName;
 
-    copyBkashBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(bkashNumber);
-        copyBkashBtn.textContent = 'কপি হয়েছে ✓';
-        setTimeout(() => {
-          copyBkashBtn.textContent = 'নম্বর কপি করুন';
-        }, 2000);
-      } catch (err) {
-        alert('বিকাশ নম্বর: ' + bkashNumber);
+      const fbEl = document.getElementById("facebookLink");
+      const mapEl = document.getElementById("mapLink");
+      if (fbEl) fbEl.href = SITE_CONFIG.facebookUrl;
+      if (mapEl) mapEl.href = SITE_CONFIG.googleMapsUrl;
+
+      const keyInputs = document.querySelectorAll(".js-access-key");
+      keyInputs.forEach((input) => {
+        input.value = SITE_CONFIG.web3FormsAccessKey;
+      });
+
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
       }
-    });
+    }
 
-    // Web3Forms Submission Handler for Both Forms
-    const forms = document.querySelectorAll('.web3forms-form');
+    /**
+     * ২. পরিচালনা পর্ষদ রেন্ডার ফাংশন:
+     */
+    function renderCommittee() {
+      const container = document.getElementById("committeeList");
+      if (!container || !Array.isArray(SITE_CONFIG.committee)) return;
 
-    forms.forEach((form) => {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      container.innerHTML = "";
 
-        const statusBox = form.querySelector('.form-status');
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.textContent;
-        const formData = new FormData(form);
-        const accessKey = (formData.get('access_key') || '').trim();
+      SITE_CONFIG.committee.forEach((member) => {
+        const card = document.createElement("div");
+        card.className = "member-card";
 
-        statusBox.className = 'form-status';
-        statusBox.style.display = 'none';
+        const roleEl = document.createElement("span");
+        roleEl.className = "member-role";
+        roleEl.textContent = member.role;
 
-        if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
-          statusBox.textContent = 'অনুগ্রহ করে আগে কোডে আপনার Web3Forms Access Key বসান।';
-          statusBox.classList.add('error');
-          statusBox.style.display = 'block';
-          return;
+        const nameEl = document.createElement("div");
+        nameEl.className = "member-name";
+        nameEl.textContent = member.name;
+
+        card.appendChild(roleEl);
+        card.appendChild(nameEl);
+
+        if (member.note) {
+          const noteEl = document.createElement("div");
+          noteEl.className = "member-note";
+          noteEl.textContent = member.note;
+          card.appendChild(noteEl);
         }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'পাঠানো হচ্ছে...';
-
-        try {
-          const response = await fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(Object.fromEntries(formData))
-          });
-
-          const result = await response.json();
-
-          if (result.success) {
-            statusBox.textContent = 'ধন্যবাদ! আপনার তথ্য সফলভাবে আমাদের ইমেইলে পাঠানো হয়েছে।';
-            statusBox.classList.add('success');
-            statusBox.style.display = 'block';
-            form.reset();
-          } else {
-            statusBox.textContent = result.message || 'তথ্য পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
-            statusBox.classList.add('error');
-            statusBox.style.display = 'block';
-          }
-        } catch (error) {
-          statusBox.textContent = 'নেটওয়ার্ক সমস্যার কারণে তথ্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।';
-          statusBox.classList.add('error');
-          statusBox.style.display = 'block';
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
+        container.appendChild(card);
       });
+    }
+
+    /**
+     * ৩. ফটো গ্যালারি রেন্ডার ফাংশন:
+     * imageUrl দেওয়া থাকলে আসল ছবি দেখাবে, আর ফাঁকা থাকলে সুন্দর প্লেসহোল্ডার বক্স দেখাবে।
+     */
+    function renderGallery() {
+      const container = document.getElementById("galleryList");
+      if (!container || !Array.isArray(SITE_CONFIG.gallery)) return;
+
+      container.innerHTML = "";
+
+      SITE_CONFIG.gallery.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "gallery-item";
+
+        if (item.imageUrl && item.imageUrl.trim() !== "") {
+          const img = document.createElement("img");
+          img.className = "gallery-thumb";
+          img.src = item.imageUrl;
+          img.alt = item.title || "সংস্থার কার্যক্রমের ছবি";
+          img.loading = "lazy";
+          card.appendChild(img);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "gallery-placeholder";
+          placeholder.innerHTML = `
+            <span>📷</span>
+            <strong>ছবি যুক্ত করার স্থান</strong>
+            <small>পরে এখানে কার্যক্রমের ছবি বসানো হবে</small>
+          `;
+          card.appendChild(placeholder);
+        }
+
+        const captionBox = document.createElement("div");
+        captionBox.className = "gallery-caption";
+
+        const titleEl = document.createElement("h4");
+        titleEl.textContent = item.title;
+
+        const descEl = document.createElement("p");
+        descEl.textContent = item.caption;
+
+        captionBox.appendChild(titleEl);
+        captionBox.appendChild(descEl);
+        card.appendChild(captionBox);
+
+        container.appendChild(card);
+      });
+    }
+
+    /**
+     * ৪. বিকাশ নম্বর কপি করার ফাংশন:
+     */
+    function setupCopyBkashButton() {
+      const copyBtn = document.getElementById("copyBkashBtn");
+      if (!copyBtn) return;
+
+      copyBtn.addEventListener("click", async () => {
+        const cleanNumber = SITE_CONFIG.bkashNumber.replace(/[^0-9]/g, "");
+        try {
+          await navigator.clipboard.writeText(cleanNumber);
+          copyBtn.textContent = "কপি হয়েছে ✓";
+        } catch (err) {
+          const tempInput = document.createElement("input");
+          tempInput.value = cleanNumber;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          copyBtn.textContent = "কপি হয়েছে ✓";
+        }
+
+        setTimeout(() => {
+          copyBtn.textContent = "বিকাশ নম্বর কপি করুন";
+        }, 2000);
+      });
+    }
+
+    /**
+     * ৫. Web3Forms সাবমিশন হ্যান্ডলার:
+     */
+    function setupForms() {
+      const forms = document.querySelectorAll(".web3forms-form");
+
+      forms.forEach((form) => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const statusBox = form.querySelector(".form-status");
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const originalBtnText = submitBtn.textContent;
+
+          statusBox.className = "form-status";
+          statusBox.textContent = "";
+          statusBox.style.display = "none";
+
+          const accessKey = (SITE_CONFIG.web3FormsAccessKey || "").trim();
+          if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
+            statusBox.textContent = "অনুগ্রহ করে আগে SITE_CONFIG-এ আপনার আসল Web3Forms Access Key বসান।";
+            statusBox.classList.add("error");
+            statusBox.style.display = "block";
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+
+          const formData = new FormData(form);
+          formData.set("access_key", accessKey);
+
+          try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify(Object.fromEntries(formData))
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              statusBox.textContent = "ধন্যবাদ! আপনার আবেদন সফলভাবে পাঠানো হয়েছে।";
+              statusBox.classList.add("success");
+              statusBox.style.display = "block";
+              form.reset();
+              applySiteConfig();
+            } else {
+              statusBox.textContent = result.message || "দুঃখিত, আবেদন পাঠানো যায়নি। আবার চেষ্টা করুন।";
+              statusBox.classList.add("error");
+              statusBox.style.display = "block";
+            }
+          } catch (error) {
+            statusBox.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।";
+            statusBox.classList.add("error");
+            statusBox.style.display = "block";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        });
+      });
+    }
+
+    // পেজ লোড হলে সব ফাংশন চালু করা
+    document.addEventListener("DOMContentLoaded", () => {
+      applySiteConfig();
+      renderCommittee();
+      renderGallery();
+      setupCopyBkashButton();
+      setupForms();
     });
   </script>
 </body>
